@@ -1,6 +1,7 @@
 # Portfolio — règles permanentes
 
-- Conserver le design actuel bleu nuit / bleu électrique et ses animations ; faire des ajustements ciblés.
+- Conserver le design clair éditorial actuel (refonte du 29/11/2026, remplace l'ancien bleu nuit / bleu électrique) : fond papier os, encre quasi noire, **un seul accent cobalt**, ocre réservé aux certifications. Pas de dégradés criards, pas de néons, pas de teinte par catégorie. Faire des ajustements ciblés.
+- La direction artistique vit dans `assets/css/security.css`, chargé après `assets/css/style.css` et qui redéfinit les variables : c'est le fichier à modifier pour toute évolution visuelle.
 - Positionnement : étudiant en ingénierie cybersécurité orienté Cloud Security (objectif principal), puis SOC et Pentest ; ne jamais revendiquer un titre de poste (pas d'animation de métiers).
 - Garder les projets fidèles à ce qui a été réalisé : ne pas requalifier un projet SOC ou Pentest en projet Cloud.
 - Concevoir un design original et professionnel, sans apparence de template IA.

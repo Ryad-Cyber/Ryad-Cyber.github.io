@@ -75,8 +75,10 @@
     var cards = toArray(grid.querySelectorAll(".card"));
     var buttons = toArray(bar.querySelectorAll(".filter"));
     toArray(document.querySelectorAll("[data-project-total]")).forEach(function (total) {
+      // Palier de 5 arrondi vers le bas : le chiffre reste vrai sans devoir
+      // etre repris a chaque projet ajoute.
       var count = cards.filter(function (card) { return !card.hasAttribute("data-placeholder"); }).length;
-      total.textContent = String(count).padStart(2, "0");
+      total.textContent = Math.max(5, Math.floor(count / 5) * 5) + "+";
     });
 
     // Une carte "en preparation" n'est pas un projet : elle n'apparait
