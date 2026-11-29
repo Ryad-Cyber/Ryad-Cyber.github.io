@@ -87,9 +87,13 @@
       return card.hasAttribute("data-placeholder");
     };
 
+    // Un projet peut relever de plusieurs categories (ex. "soc ia") :
+    // data-cat liste les categories separees par un espace, comme une
+    // classe CSS. Le badge affiche toujours la categorie principale.
     var matches = function (card, key) {
       if (key === "all") return !isPlaceholder(card);
-      return card.getAttribute("data-cat") === key;
+      var cats = (card.getAttribute("data-cat") || "").split(/\s+/);
+      return cats.indexOf(key) !== -1;
     };
 
     buttons.forEach(function (b) {

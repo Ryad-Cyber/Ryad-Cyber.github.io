@@ -96,7 +96,7 @@ a, button, summary { touch-action: manipulation; }
 .hero-side { position: relative; display: block; width: 100%; max-width: 340px; margin-left: auto; padding: 0; border: 0; background: none; }
 .profile-photo { position: relative; isolation: isolate; width: min(100%,210px); margin: 0 auto 30px; padding: 7px; border: 0; border-radius: 5px; background: none; box-shadow: 0 18px 38px -24px #1f3fd659; }
 .profile-photo::before, .profile-photo::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; }
-.profile-photo::before { inset: -4px; background: conic-gradient(from var(--orbit), transparent 0 66%, var(--accent) 87%, #9FB6FF 95%, transparent); filter: blur(11px); opacity: .5; }
+.profile-photo::before { inset: -7px; background: conic-gradient(from var(--orbit), transparent 0 58%, var(--accent) 82%, #B8C8FF 93%, transparent); filter: blur(13px); opacity: .68; }
 .profile-photo::after { border: 1px solid transparent; background: linear-gradient(var(--panel), var(--panel)) padding-box, conic-gradient(from var(--orbit), var(--border-strong) 0 64%, var(--accent) 86%, #DCE4FF 95%, var(--border-strong)) border-box; }
 .profile-photo img { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; border: 0; border-radius: 2px; }
 
@@ -153,12 +153,16 @@ a, button, summary { touch-action: manipulation; }
 @property --tone-ink { syntax: "<color>"; inherits: true; initial-value: #152E9E; }
 [data-tone] { transition: --tone .6s ease, --tone-ink .6s ease; }
 [data-tone="all"] { --tone: #1F3FD6; --tone-ink: #152E9E; }
-[data-cat="soc"], [data-filter="soc"], [data-tone="soc"] { --tone: #1B4DD1; --tone-ink: #12379B; }
-[data-cat="redteam"], [data-filter="redteam"], [data-tone="redteam"] { --tone: #B3261E; --tone-ink: #8A1A14; }
-[data-cat="cloud"], [data-filter="cloud"], [data-tone="cloud"] { --tone: #46607E; --tone-ink: #2F4459; }
-[data-cat="ia"], [data-filter="ia"], [data-tone="ia"] { --tone: #6D28D9; --tone-ink: #4C1D95; }
-[data-cat="grc"], [data-filter="grc"], [data-tone="grc"] { --tone: #1C1B19; --tone-ink: #000000; }
-[data-cat="crypto"], [data-filter="crypto"], [data-tone="crypto"] { --tone: #0B6E55; --tone-ink: #07503D; }
+/* ~= : un projet peut porter plusieurs categories (ex. data-cat="soc ia"). */
+[data-cat~="soc"], [data-filter="soc"], [data-tone="soc"] { --tone: #1B4DD1; --tone-ink: #12379B; }
+[data-cat~="redteam"], [data-filter="redteam"], [data-tone="redteam"] { --tone: #B3261E; --tone-ink: #8A1A14; }
+[data-cat~="cloud"], [data-filter="cloud"], [data-tone="cloud"] { --tone: #46607E; --tone-ink: #2F4459; }
+[data-cat~="ia"], [data-filter="ia"], [data-tone="ia"] { --tone: #6D28D9; --tone-ink: #4C1D95; }
+[data-cat~="grc"], [data-filter="grc"], [data-tone="grc"] { --tone: #1C1B19; --tone-ink: #000000; }
+[data-cat~="crypto"], [data-filter="crypto"], [data-tone="crypto"] { --tone: #0B6E55; --tone-ink: #07503D; }
+/* Un projet multi-categorie garde la teinte de sa categorie principale
+   (celle du badge affiche) : la regle la plus specifique tranche. */
+.cards > .card[data-cat~="soc"][data-cat~="ia"] { --tone: #1B4DD1; --tone-ink: #12379B; }
 
 /* Halo discret en tete de section, a la couleur du filtre actif. */
 section[data-tone] { position: relative; isolation: isolate; }
@@ -173,6 +177,19 @@ section[data-tone] .h-no { color: var(--tone); }
 .filter .count { min-width: 20px; margin: 0; padding: 1px 6px; border: 0; border-radius: 100px; background: #14141310; color: inherit; font-size: 10px; text-align: center; opacity: 1; }
 .filter[aria-pressed="true"] .count { background: #ffffff2e; }
 .filter:focus-visible { outline: 2px solid var(--tone); outline-offset: 2px; }
+/* IA : traitement a part quand le filtre est actif, un degrade qui glisse
+   doucement plutot qu'un aplat uni. */
+.filter[data-filter="ia"][aria-pressed="true"] {
+  background: linear-gradient(115deg, #4C1D95, #8B5CF6 45%, #C084FC 68%, #6D28D9);
+  background-size: 260% 100%;
+  border-color: transparent;
+  box-shadow: 0 6px 18px -6px #6d28d980, inset 0 0 0 1px #ffffff1a;
+}
+.filter[data-filter="ia"][aria-pressed="true"] .count { background: #ffffff33; }
+@media (prefers-reduced-motion: no-preference) {
+  .filter[data-filter="ia"][aria-pressed="true"] { animation: rb-ia-shift 3.2s ease-in-out infinite alternate; }
+  @keyframes rb-ia-shift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+}
 @media (hover: none) {
   .filter:hover:not([aria-pressed="true"]) { background: transparent; }
   .filter:active { background: var(--panel-2); }
@@ -201,8 +218,8 @@ section[data-tone] .h-no { color: var(--tone); }
 .cards > .card .badge-cat { gap: 6px; padding: 3px 10px; border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent); border-radius: 100px; background: color-mix(in srgb, var(--tone) 10%, transparent); color: var(--tone-ink); font: 600 11px/1.4 var(--font-body); letter-spacing: .01em; text-transform: none; }
 .cards > .card .badge-cat .i { width: 13px; height: 13px; color: var(--tone); }
 /* IA et Cloud : un degrade leger, les deux categories ou l'on veut du relief. */
-.cards > .card[data-cat="ia"] .badge-cat { background: linear-gradient(100deg, #6d28d91f, #1f3fd614); }
-.cards > .card[data-cat="cloud"] .badge-cat { background: linear-gradient(100deg, #ffffffcc, #46607e1a); }
+.cards > .card[data-cat~="ia"]:not([data-cat~="soc"]) .badge-cat { background: linear-gradient(100deg, #6d28d91f, #1f3fd614); }
+.cards > .card[data-cat~="cloud"] .badge-cat { background: linear-gradient(100deg, #ffffffcc, #46607e1a); }
 .cards > .card h3 { min-height: 0; margin: 0 0 9px; font: 600 21px/1.25 var(--font-body); letter-spacing: -.02em; color: var(--ink); }
 .cards > .card .case-no { display: none; }
 .cards > .card .card-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; min-height: 0; margin: 0 0 14px; overflow: hidden; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
@@ -503,7 +520,7 @@ a.cert-visual--text { display: inline-flex; padding: 0; border: 0; border-radius
   .profile-photo::after { animation: rb-orbit 7s linear infinite; }
   .profile-photo::before { animation: rb-orbit 7s linear infinite, rb-breathe 3.5s ease-in-out infinite alternate; }
   @keyframes rb-orbit { to { --orbit: 360deg; } }
-  @keyframes rb-breathe { from { opacity: .34; } to { opacity: .62; } }
+  @keyframes rb-breathe { from { opacity: .48; } to { opacity: .82; } }
 }
 
 /* --- Responsive --------------------------------------------- */

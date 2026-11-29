@@ -95,8 +95,8 @@
 
           <p class="lede">
             Je termine un cycle d'ingénieur en <strong>informatique et réseaux, option
-            cybersécurité</strong>, à l'EMSI Casablanca. Je recherche un <strong>stage de fin d'études
-            en cybersécurité, de 4 à 6 mois à partir de février 2027</strong>,
+            cybersécurité</strong>, à l'EMSI Casablanca. Je recherche un <strong>stage de fin d'études,
+            de 4 à 6 mois à partir de février 2027</strong>,
             avec une mobilité en Europe et à l’international.
           </p>
 
@@ -162,7 +162,7 @@
 <div class="card-actions"><details class="card-detail"><summary class="btn btn-soft"><span class="when-closed">Lire le cas en détail</span><span class="when-open">Replier le détail</span><span aria-hidden="true"> ↗</span></summary><div class="detail-body"><div class="detail-row"><h4>Contexte et audit</h4><p>Audit d’AndroGoat, une application Android volontairement vulnérable : analyse statique avec MobSF, reverse engineering avec JADX et tests contrôlés du stockage SQLite, des composants exportés, des WebView et des communications réseau. Burp Suite et Frida ont été utilisés dans le laboratoire.</p></div><div class="detail-row"><h4>Remédiations et validation</h4><p>Les corrections Kotlin et du manifeste comprennent des requêtes paramétrées, des restrictions sur certains composants et le durcissement des WebView. La capture du pipeline GitLab montre trois jobs réussis : compilation, tests unitaires et Android Lint, avec sept tests.</p></div><div class="detail-row"><h4>Résultats MobSF</h4><p>Les captures MobSF affichent un score de 39/100 avant et 50/100 après, avec des alertes High passant de 5 à 3 et Warning de 16 à 10. La version et les réglages du scanner n’ont pas pu être confirmés indépendamment ; ces résultats ne garantissent pas la sécurité globale.</p></div><div class="detail-row"><h4>Captures commentées</h4><figure class="detail-fig"><a href="assets/projets/securite_mobile.png" target="_blank" rel="noopener"><img src="assets/projets/securite_mobile.png" alt="Projet de sécurité Android : illustration des outils d’analyse mobile." width="1672" height="941" loading="lazy" decoding="async"></a><figcaption>Projet de sécurité Android : illustration des outils d’analyse mobile.</figcaption></figure><figure class="detail-fig"><a href="assets/projets/02_MobSF_Static_Analysis.png" target="_blank" rel="noopener"><img src="assets/projets/02_MobSF_Static_Analysis.png" alt="Analyse MobSF initiale : score 39/100, cinq alertes High et seize Warning." width="1915" height="826" loading="lazy" decoding="async"></a><figcaption>Analyse MobSF initiale : score 39/100, cinq alertes High et seize Warning.</figcaption></figure><figure class="detail-fig"><a href="assets/projets/MobSF_Post_Remediation_Analysis.png" target="_blank" rel="noopener"><img src="assets/projets/MobSF_Post_Remediation_Analysis.png" alt="Analyse MobSF après modifications : score 50/100, trois alertes High et dix Warning." width="1918" height="819" loading="lazy" decoding="async"></a><figcaption>Analyse MobSF après modifications : score 50/100, trois alertes High et dix Warning.</figcaption></figure><figure class="detail-fig"><a href="assets/projets/01_AndroGoat_Kotlin_Application.png" target="_blank" rel="noopener"><img src="assets/projets/01_AndroGoat_Kotlin_Application.png" alt="Application volontairement vulnérable AndroGoat dans le laboratoire Android." width="426" height="985" loading="lazy" decoding="async"></a><figcaption>Application volontairement vulnérable AndroGoat dans le laboratoire Android.</figcaption></figure><figure class="detail-fig"><a href="assets/projets/17_Frida_Certificate_Pinning_Bypass.png" target="_blank" rel="noopener"><img src="assets/projets/17_Frida_Certificate_Pinning_Bypass.png" alt="Instrumentation Frida et observation réseau dans le laboratoire contrôlé." width="1870" height="262" loading="lazy" decoding="async"></a><figcaption>Instrumentation Frida et observation réseau dans le laboratoire contrôlé.</figcaption></figure><figure class="detail-fig"><a href="assets/projets/GitLab_DevSecOps_Pipeline_Success.png" target="_blank" rel="noopener"><img src="assets/projets/GitLab_DevSecOps_Pipeline_Success.png" alt="Pipeline GitLab réussi : compilation, tests et analyse Lint." width="1914" height="820" loading="lazy" decoding="async"></a><figcaption>Pipeline GitLab réussi : compilation, tests et analyse Lint.</figcaption></figure></div></div></details><a class="btn btn-ghost" href="https://github.com/Ryad-Cyber/android-security-lab" target="_blank" rel="noopener">Documentation du projet ↗</a> <a class="btn btn-ghost" href="https://gitlab.com/Ryad-Cyber/android-security-lab/-/tree/security-hardening" target="_blank" rel="noopener">Code sur GitLab ↗</a></div></div></article>
 
 
-<article class="card panel" data-cat="soc" aria-labelledby="p-soc-agent">
+<article class="card panel" data-cat="soc ia" aria-labelledby="p-soc-agent">
 <figure class="card-media"><img src="assets/projets/agent-wazuh-cover.png" alt="Illustration d’un assistant IA surveillant une alerte de sécurité" width="1672" height="941" loading="lazy" decoding="async"><figcaption>Illustration d’un assistant IA surveillant une alerte de sécurité</figcaption></figure>
 <div class="card-content"><div class="card-badges"><span class="badge badge-cat"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>Blue Team / SOC</span><span class="badge">2026 · Laboratoire personnel</span></div>
 <h3 id="p-soc-agent">Agent Wazuh — assistant d’investigation SOC</h3><p class="card-desc">Assistant SOC local : analyse d’alertes Wazuh, décodage PowerShell, procédures RAG et benchmark de 108 analyses.</p><ul class="tags"><li>Wazuh</li><li>Sysmon</li><li>Python</li><li>LangGraph</li><li>Ollama</li><li>Chroma / RAG</li><li>FastAPI</li><li>Streamlit</li></ul>
@@ -1318,20 +1318,20 @@
                   <li><strong>CVSS 10.0</strong>criticité maximale relevée</li>
                 </ul>
                 <ul class="dashes">
-                  <li>Automatisation de scans de surface d'exposition en Python et Nmap, planifiés par Cron, avec consolidation des résultats.</li>
+                  <li>Automatisation de scans de surface d'exposition en Python et Nmap, planifiés par Cron ; détection des changements de ports et déclenchement d'alertes email et iLert, testés et validés en laboratoire.</li>
                   <li>Identification de vulnérabilités avec GVM/OpenVAS déployé sous Docker.</li>
                   <li>Analyse et priorisation des vulnérabilités à partir des références CVE/CPE, des scores CVSS et EPSS et du catalogue KEV.</li>
                   <li>Génération automatisée de rapports et intégration de la chaîne de scan dans un workflow CI/CD GitHub Actions.</li>
                 </ul>
-                <ul class="tags tags--quiet tl-tools"><li>Python</li><li>Nmap</li><li>Cron</li><li>GVM / OpenVAS</li><li>Docker</li><li>CVE / CVSS</li><li>GitHub Actions</li></ul>
+                <ul class="tags tags--quiet tl-tools"><li>Python</li><li>Nmap</li><li>Cron</li><li>GVM / OpenVAS</li><li>Docker</li><li>CVE / CVSS</li><li>GitHub Actions</li><li>iLert</li></ul>
               </li>
 
               <li>
                 <span class="tl-when">07/2025 — 08/2025</span>
-                <h4>Stagiaire développeur web full-stack</h4>
+                <h4>Stagiaire développeur web et mobile</h4>
                 <p class="tl-where">SIMDATA — Orléans, France</p>
                 <ul class="dashes">
-                  <li>Développement du back-end d'une application web et de sa base de données, à l'aide de plusieurs outils modernes.</li>
+                  <li>Développement du back-end d'applications web et mobile et de leur base de données, à l'aide de plusieurs outils modernes.</li>
                   <li>Conception et réalisation de l'intégralité du front-end en autonomie.</li>
                   <li>Une expérience qui me sert aujourd'hui pour scripter et automatiser mes propres outils.</li>
                 </ul>
@@ -1759,7 +1759,7 @@
 <div class="contact-socials"><a href="https://github.com/Ryad-Cyber" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/ryadboujenan" target="_blank" rel="noopener">LinkedIn ↗</a></div></div><div class="availability">
             <h4>Recherche en cours</h4>
             <dl>
-              <dt>Poste</dt><dd>Stage de fin d'études (PFE) — cybersécurité</dd>
+              <dt>Poste</dt><dd>Stage de fin d'études (PFE)</dd>
               <dt>Durée</dt><dd>4 à 6 mois</dd>
               <dt>Début</dt><dd>À partir de février 2027</dd>
               <dt>Lieu</dt><dd>Mobilité en Europe et à l’international</dd>
