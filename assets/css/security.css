@@ -4,11 +4,11 @@
 
 :root {
   color-scheme: light;
-  --bg: #F6F5F1;
-  --panel: #FFFFFF;
-  --panel-2: #EFEDE7;
-  --border: #E4E1D9;
-  --border-strong: #CBC7BB;
+  --bg: #EFEDE5;
+  --panel: #FBFAF6;
+  --panel-2: #E8E5DB;
+  --border: #DCD8CD;
+  --border-strong: #C2BDAF;
   --text: #33322E;
   --ink: #141413;
   --muted: #6F6B62;
@@ -44,7 +44,7 @@ a, button, summary { touch-action: manipulation; }
 .skip-link:focus { transform: none; }
 
 /* Fond : papier uni, une seule respiration coloree en haut de page. */
-.network-backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(70% 45% at 78% -8%, #1f3fd60f, transparent 70%), var(--bg); }
+.network-backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(60% 40% at 82% -6%, #1f3fd614, transparent 68%), radial-gradient(70% 50% at 8% 102%, #8a641812, transparent 70%), var(--bg); }
 .network-backdrop::before, .network-backdrop::after { content: none; }
 
 /* --- En-tete ----------------------------------------------- */
@@ -90,12 +90,15 @@ a, button, summary { touch-action: manipulation; }
 .hero-links a:hover { color: var(--accent); }
 .hero-links .i { width: 15px; height: 15px; }
 
-/* Portrait : cadre net, filet cobalt decale. Pas de halo anime. */
+/* Portrait : un arc de lumiere fait le tour du liseré. ::after porte le fond et
+   la bordure en degrade, ::before le halo flou pose derriere le cadre opaque. */
+@property --orbit { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .hero-side { position: relative; display: block; width: 100%; max-width: 340px; margin-left: auto; padding: 0; border: 0; background: none; }
-.profile-photo { position: relative; width: min(100%,210px); margin: 0 auto 30px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
-.profile-photo::before { content: ""; position: absolute; inset: 14px -14px -14px 14px; z-index: -1; border: 1px solid var(--accent-line); border-radius: 2px; }
-.profile-photo::after { content: none; }
-.profile-photo img { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; border: 1px solid var(--border-strong); border-radius: 2px; background: var(--panel); }
+.profile-photo { position: relative; isolation: isolate; width: min(100%,210px); margin: 0 auto 30px; padding: 7px; border: 0; border-radius: 5px; background: none; box-shadow: 0 18px 38px -24px #1f3fd659; }
+.profile-photo::before, .profile-photo::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; }
+.profile-photo::before { inset: -4px; background: conic-gradient(from var(--orbit), transparent 0 66%, var(--accent) 87%, #9FB6FF 95%, transparent); filter: blur(11px); opacity: .5; }
+.profile-photo::after { border: 1px solid transparent; background: linear-gradient(var(--panel), var(--panel)) padding-box, conic-gradient(from var(--orbit), var(--border-strong) 0 64%, var(--accent) 86%, #DCE4FF 95%, var(--border-strong)) border-box; }
+.profile-photo img { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; border: 0; border-radius: 2px; }
 
 .stats { border-top: 1px solid var(--border); padding-top: 20px; }
 .stats-title { font: 10px var(--font-mono); color: var(--muted); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 16px; }
@@ -144,31 +147,39 @@ a, button, summary { touch-action: manipulation; }
 .empty-state h3 { font: 600 25px var(--font-body); }
 
 /* --- Projets : filtres ------------------------------------- */
-/* Teinte unique : les categories se lisent au libelle, pas a la couleur. */
+/* Une teinte par categorie, profonde et desaturee pour tenir sur le papier
+   clair. Enregistrees pour que le passage d'un filtre a l'autre soit fondu. */
 @property --tone { syntax: "<color>"; inherits: true; initial-value: #1F3FD6; }
-@property --tone-soft { syntax: "<color>"; inherits: true; initial-value: #152E9E; }
-[data-tone] { transition: --tone .6s ease, --tone-soft .6s ease; }
-[data-tone], [data-cat], [data-filter] { --tone: #1F3FD6; --tone-soft: #152E9E; }
+@property --tone-ink { syntax: "<color>"; inherits: true; initial-value: #152E9E; }
+[data-tone] { transition: --tone .6s ease, --tone-ink .6s ease; }
+[data-tone="all"] { --tone: #1F3FD6; --tone-ink: #152E9E; }
+[data-cat="soc"], [data-filter="soc"], [data-tone="soc"] { --tone: #1B4DD1; --tone-ink: #12379B; }
+[data-cat="redteam"], [data-filter="redteam"], [data-tone="redteam"] { --tone: #B3261E; --tone-ink: #8A1A14; }
+[data-cat="cloud"], [data-filter="cloud"], [data-tone="cloud"] { --tone: #46607E; --tone-ink: #2F4459; }
+[data-cat="ia"], [data-filter="ia"], [data-tone="ia"] { --tone: #6D28D9; --tone-ink: #4C1D95; }
+[data-cat="grc"], [data-filter="grc"], [data-tone="grc"] { --tone: #1C1B19; --tone-ink: #000000; }
+[data-cat="crypto"], [data-filter="crypto"], [data-tone="crypto"] { --tone: #0B6E55; --tone-ink: #07503D; }
 
+/* Halo discret en tete de section, a la couleur du filtre actif. */
 section[data-tone] { position: relative; isolation: isolate; }
-section[data-tone]::before { content: none; }
-section[data-tone] .h-no { color: var(--accent); }
+section[data-tone]::before { content: ""; position: absolute; inset: 0 0 auto; height: 520px; z-index: -1; pointer-events: none; background: radial-gradient(68% 78% at 50% -6%, color-mix(in srgb, var(--tone) 9%, transparent), transparent 76%); }
+section[data-tone] .h-no { color: var(--tone); }
 .filters { display: flex; flex-wrap: wrap; gap: 4px; width: fit-content; max-width: 100%; margin-bottom: 18px; padding: 5px; border: 1px solid var(--border); border-radius: 100px; background: var(--panel); box-shadow: var(--shadow-sm); }
 .filter { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 7px 15px; border: 1px solid transparent; border-radius: 100px; background: transparent; color: var(--muted); font: 500 11px var(--font-mono); letter-spacing: .02em; cursor: pointer; transition: background .2s, color .2s; }
-.filter .i { width: 14px; height: 14px; }
-.filter:hover { color: var(--ink); background: var(--panel-2); }
-.filter[aria-pressed="true"] { color: #fff; background: var(--ink); border-color: var(--ink); }
+.filter .i { width: 14px; height: 14px; color: var(--tone); }
+.filter:hover { color: var(--tone-ink); background: color-mix(in srgb, var(--tone) 11%, transparent); }
+.filter[aria-pressed="true"] { color: #fff; background: var(--tone); border-color: var(--tone); }
 .filter[aria-pressed="true"] .i { color: #fff; }
 .filter .count { min-width: 20px; margin: 0; padding: 1px 6px; border: 0; border-radius: 100px; background: #14141310; color: inherit; font-size: 10px; text-align: center; opacity: 1; }
-.filter[aria-pressed="true"] .count { background: #ffffff26; }
-.filter:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.filter[aria-pressed="true"] .count { background: #ffffff2e; }
+.filter:focus-visible { outline: 2px solid var(--tone); outline-offset: 2px; }
 @media (hover: none) {
   .filter:hover:not([aria-pressed="true"]) { background: transparent; }
   .filter:active { background: var(--panel-2); }
 }
 @media (prefers-reduced-motion: reduce) { .filter { transition: none; } }
 .project-index { position: relative; margin: 0; padding: 0 0 16px; border-bottom: 1px solid var(--border); color: var(--muted); font: 10px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
-.project-index::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 120px; height: 1px; background: var(--accent); }
+.project-index::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 120px; height: 1px; background: var(--tone); }
 .projects-more { display: flex; justify-content: center; margin-top: 30px; }
 .projects-more .btn { min-height: 44px; padding: 10px 22px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--panel); color: var(--ink); }
 .projects-more .btn:hover { border-color: var(--ink); background: var(--panel-2); }
@@ -177,8 +188,9 @@ section[data-tone] .h-no { color: var(--accent); }
 /* --- Projets : cartes -------------------------------------- */
 .cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-rows: auto; gap: 24px; margin-top: 26px; align-items: stretch; }
 .cards > .card { position: relative; display: flex; flex-direction: column; align-items: stretch; min-width: 0; padding: 0; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); overflow: hidden; box-shadow: var(--shadow-sm); transition: border-color .25s, box-shadow .3s, transform .3s; scroll-margin-top: 90px; }
-.cards > .card::before { content: none; }
-.cards > .card:hover, .cards > .card:focus-within { border-color: var(--border-strong); box-shadow: var(--shadow-md); transform: translateY(-3px); }
+/* Liseré de categorie : c'est lui qui porte la couleur de la carte. */
+.cards > .card::before { content: ""; display: block; position: absolute; inset: 0 0 auto; z-index: 2; height: 3px; background: linear-gradient(90deg, var(--tone) 0 46%, color-mix(in srgb, var(--tone) 30%, transparent) 76%, color-mix(in srgb, var(--tone) 0%, transparent) 100%); }
+.cards > .card:hover, .cards > .card:focus-within { border-color: color-mix(in srgb, var(--tone) 40%, var(--border)); box-shadow: 0 22px 44px -28px color-mix(in srgb, var(--tone) 62%, transparent); transform: translateY(-3px); }
 .cards > .card .card-media { position: relative; flex-shrink: 0; margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: var(--panel-2); }
 .cards > .card .card-media img { display: block; width: 100%; height: 172px; padding: 16px 18px 8px; aspect-ratio: auto; object-fit: contain; object-position: center; background: none; border: 0; border-radius: 0; transition: transform .5s ease; }
 .cards > .card:hover .card-media img { transform: scale(1.02); }
@@ -186,8 +198,11 @@ section[data-tone] .h-no { color: var(--accent); }
 .cards > .card .card-content { display: flex; flex-direction: column; flex: 1; min-width: 0; padding: 18px 20px; }
 .cards > .card .card-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-height: 0; margin: 0 0 12px; }
 .cards > .card .badge { padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); font: 10px var(--font-mono); letter-spacing: .04em; }
-.cards > .card .badge-cat { gap: 6px; padding: 3px 9px; border: 1px solid var(--border-strong); border-radius: 100px; background: transparent; color: var(--ink); font: 600 11px/1.4 var(--font-body); letter-spacing: .01em; text-transform: none; }
-.cards > .card .badge-cat .i { width: 13px; height: 13px; color: var(--accent); }
+.cards > .card .badge-cat { gap: 6px; padding: 3px 10px; border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent); border-radius: 100px; background: color-mix(in srgb, var(--tone) 10%, transparent); color: var(--tone-ink); font: 600 11px/1.4 var(--font-body); letter-spacing: .01em; text-transform: none; }
+.cards > .card .badge-cat .i { width: 13px; height: 13px; color: var(--tone); }
+/* IA et Cloud : un degrade leger, les deux categories ou l'on veut du relief. */
+.cards > .card[data-cat="ia"] .badge-cat { background: linear-gradient(100deg, #6d28d91f, #1f3fd614); }
+.cards > .card[data-cat="cloud"] .badge-cat { background: linear-gradient(100deg, #ffffffcc, #46607e1a); }
 .cards > .card h3 { min-height: 0; margin: 0 0 9px; font: 600 21px/1.25 var(--font-body); letter-spacing: -.02em; color: var(--ink); }
 .cards > .card .case-no { display: none; }
 .cards > .card .card-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; min-height: 0; margin: 0 0 14px; overflow: hidden; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
@@ -196,6 +211,8 @@ section[data-tone] .h-no { color: var(--accent); }
 .cards > .card .tags li { padding: 0 8px; border: 1px solid var(--border); border-radius: 100px; background: var(--panel-2); color: var(--text); font: 10.5px/19px var(--font-mono); white-space: nowrap; }
 .cards > .card .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; min-height: 0; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); }
 .cards > .card .card-actions .btn { min-height: 38px; padding: 8px 0; font-size: 13px; }
+.cards > .card .card-actions .btn-soft { color: var(--tone-ink); border-bottom-color: color-mix(in srgb, var(--tone) 40%, transparent); }
+.cards > .card .card-actions .btn-soft:hover { color: var(--tone); border-bottom-color: var(--tone); }
 .cards > .card .card-actions .btn-ghost { padding-inline: 13px; }
 .cards > .card .card-actions .no-repo { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 10.5px; }
 @media (prefers-reduced-motion: no-preference) {
@@ -220,8 +237,8 @@ section[data-tone] .h-no { color: var(--accent); }
 }
 
 /* Qualifications liees au filtre actif. */
-.related-creds { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 18px; padding: 12px 18px; border: 1px solid var(--border); border-left: 2px solid var(--accent); border-radius: var(--radius-sm); background: var(--panel); font-size: 13px; }
-.related-label { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--accent); font: 500 10px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.related-creds { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 18px; padding: 12px 18px; border: 1px solid var(--border); border-left: 2px solid var(--tone); border-radius: var(--radius-sm); background: var(--panel); font-size: 13px; }
+.related-label { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--tone-ink); font: 500 10px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
 .related-label .i { width: 14px; height: 14px; }
 .related-list { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; }
 .related-list li { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
@@ -483,6 +500,10 @@ a.cert-visual--text { display: inline-flex; padding: 0; border: 0; border-radius
   .hero-role span { animation: rb-fade .9s .45s ease both; }
   @keyframes rb-fade { from { opacity: 0; } to { opacity: 1; } }
   @keyframes rb-arrive { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+  .profile-photo::after { animation: rb-orbit 7s linear infinite; }
+  .profile-photo::before { animation: rb-orbit 7s linear infinite, rb-breathe 3.5s ease-in-out infinite alternate; }
+  @keyframes rb-orbit { to { --orbit: 360deg; } }
+  @keyframes rb-breathe { from { opacity: .34; } to { opacity: .62; } }
 }
 
 /* --- Responsive --------------------------------------------- */
