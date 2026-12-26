@@ -158,8 +158,62 @@
 <article class="card panel" data-cat="soc" aria-labelledby="p-malware-analysis">
 <figure class="card-media"><img src="assets/projets/malware-analysis-cover.png" alt="Illustration d’un environnement isolé pour l’analyse défensive de programmes." width="1672" height="941" loading="lazy" decoding="async"><figcaption>Environnement d’analyse isolé</figcaption></figure>
 <div class="card-content"><div class="card-badges"><span class="badge badge-cat"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>Blue Team / Défense</span><span class="badge">Projet en cours</span></div>
-<h3 id="p-malware-analysis">Malware Analysis &amp; Reverse Engineering — Threat Detection and Behavioral Analysis</h3><p class="card-desc">Démarche défensive d’analyse statique, dynamique et réseau de comportements malveillants simulés, de reverse engineering et de détection en environnement isolé.</p><ul class="tags"><li>FLARE-VM</li><li>REMnux</li><li>Ghidra</li><li>Sysmon</li><li>Wireshark</li><li>YARA</li><li>Sigma</li><li>Python</li></ul>
-<div class="card-actions"><details class="card-detail"><summary class="btn btn-soft"><span class="when-closed">Lire le cas en détail</span><span class="when-open">Replier le détail</span><span aria-hidden="true"> ↗</span></summary><div class="detail-body"><div class="detail-row"><h4>Objectif et environnement</h4><p>Projet défensif en cours, fondé sur des comportements simulés, sans malware ni attaque réels. L’environnement prévu repose sur VMware Workstation, une machine Windows FLARE-VM, une machine Linux REMnux et un réseau virtuel isolé.</p></div><div class="detail-row"><h4>Méthodologie d’analyse</h4><p>Examen statique avec PEStudio et FLOSS, calcul SHA-256 et détection YARA ; observation comportementale avec Process Monitor et Sysmon ; analyse réseau avec Wireshark et simulation de services avec FakeNet-NG ou INetSim.</p></div><div class="detail-row"><h4>Reverse engineering et détection</h4><p>Ghidra et x64dbg accompagnent l’analyse du code et de son exécution. La démarche comprend la classification des indicateurs, leur mise en contexte MITRE ATT&CK, la création de règles YARA et Sigma et la rédaction de recommandations défensives. Python peut soutenir l’automatisation.</p></div><div class="detail-row"><h4>Avancement</h4><p>Le projet est en cours de finalisation. Les étapes et outils présentent la démarche prévue ; aucun résultat de test ni constat n’est revendiqué ici.</p></div><div class="detail-row"><h4>Environnement</h4><figure class="detail-fig"><a href="assets/projets/malware-analysis-cover.png" target="_blank" rel="noopener"><img src="assets/projets/malware-analysis-cover.png" alt="Illustration d’un environnement isolé pour l’analyse défensive de programmes." width="1672" height="941" loading="lazy" decoding="async"></a><figcaption>Environnement d’analyse isolé</figcaption></figure><figure class="detail-fig"><a href="assets/projets/malware-analysis-simulation.png" target="_blank" rel="noopener"><img src="assets/projets/malware-analysis-simulation.png" alt="Simulation illustrative du poste d’analyse." width="1672" height="941" loading="lazy" decoding="async"></a><figcaption>Simulation illustrative du poste d’analyse.</figcaption></figure></div></div></details></div></div></article>
+<h3 id="p-malware-analysis">Malware Analysis &amp; Reverse Engineering — Threat Detection and Behavioral Analysis</h3><p class="card-desc">Démarche défensive d’analyse statique, dynamique et réseau de comportements malveillants simulés, de reverse engineering et de détection en environnement isolé.</p><ul class="tags"><li>FLARE-VM</li><li>REMnux</li><li>PEStudio</li><li>Detect It Easy</li><li>Ghidra</li><li>x64dbg</li><li>Sysmon</li><li>Wireshark</li><li>YARA</li><li>Sigma</li><li>Python</li></ul>
+<div class="card-actions"><details class="card-detail"><summary class="btn btn-soft"><span class="when-closed">Lire le cas en détail</span><span class="when-open">Replier le détail</span><span aria-hidden="true"> ↗</span></summary><div class="detail-body">
+    <div class="detail-row"><h4>Scénario de simulation</h4><p>Projet en cours de finalisation. Les vues générées illustrent la méthode avec training-demo.exe, un programme de démonstration inoffensif. Les traces affichées sont fictives.</p></div>
+    <div class="detail-row">
+      <h4>Environnement isolé</h4>
+      <p>Le scénario prévoit deux machines virtuelles sous VMware Workstation. Ryad-FLARE (Windows, FLARE-VM) sert à examiner et à exécuter le programme de démonstration. Ryad-REMnux (Linux, REMnux) héberge l’observation réseau et les services de test. Les deux machines communiquent sur un réseau virtuel isolé.</p>
+      <figure class="detail-fig">
+        <a href="assets/projets/malware-analysis-cover.png" target="_blank" rel="noopener"><img src="assets/projets/malware-analysis-cover.png" alt="Illustration — Architecture du poste d’analyse et du réseau virtuel isolé." width="1672" height="941" loading="lazy" decoding="async"></a>
+        <figcaption>Illustration — Architecture du poste d’analyse et du réseau virtuel isolé.</figcaption>
+      </figure>
+      <figure class="detail-fig">
+        <a href="assets/projets/malware-analysis-flare-vm-sim.png" target="_blank" rel="noopener"><img src="assets/projets/malware-analysis-flare-vm-sim.png" alt="Simulation — FLARE-VM — poste Windows Ryad-FLARE et répertoire des programmes de démonstration." width="1672" height="941" loading="lazy" decoding="async"></a>
+        <figcaption>Simulation — FLARE-VM — poste Windows Ryad-FLARE et répertoire des programmes de démonstration.</figcaption>
+      </figure>
+    </div>
+    <div class="detail-row">
+      <h4>Analyse statique</h4>
+      <p>Identifier le fichier par son SHA-256. Examiner le format PE, l’architecture, les sections, les imports, la signature et l’entropie avec PEStudio et Detect It Easy. Utiliser FLOSS pour comparer les chaînes visibles et décodées, puis YARA pour évaluer des motifs de détection sur des fichiers de test.</p>
+      <figure class="detail-fig">
+        <a href="assets/projets/malware-analysis-pestudio-sim.png" target="_blank" rel="noopener"><img src="assets/projets/malware-analysis-pestudio-sim.png" alt="Simulation — PEStudio — lecture du format PE, des sections et des imports de training-demo.exe." width="1672" height="941" loading="lazy" decoding="async"></a>
+        <figcaption>Simulation — PEStudio — lecture du format PE, des sections et des imports de training-demo.exe.</figcaption>
+      </figure>
+      <figure class="detail-fig">
+        <a href="assets/projets/malware-analysis-die-sim.png" target="_blank" rel="noopener"><img src="assets/projets/malware-analysis-die-sim.png" alt="Simulation — Detect It Easy — comparaison du format, de l’architecture et des sections." width="1672" height="941" loading="lazy" decoding="async"></a>
+        <figcaption>Simulation — Detect It Easy — comparaison du format, de l’architecture et des sections.</figcaption>
+      </figure>
+      <figure class="detail-fig">
+        <a href="assets/projets/malware-analysis-floss-sim.png" target="_blank" rel="noopener"><img src="assets/projets/malware-analysis-floss-sim.png" alt="Simulation — FLOSS — examen des chaînes statiques et décodées." width="1672" height="941" loading="lazy" decoding="async"></a>
+        <figcaption>Simulation — FLOSS — examen des chaînes statiques et décodées.</figcaption>
+      </figure>
+    </div>
+    <div class="detail-row">
+      <h4>Analyse dynamique et réseau</h4>
+      <p>Reconstituer la chronologie avec Process Monitor et Sysmon, du démarrage de training-demo.exe à la création d’un fichier texte local. Sur le réseau isolé, utiliser Wireshark pour examiner les métadonnées DNS, HTTP et TCP/TLS, et un simulateur de services comme INetSim ou FakeNet-NG pour étudier les échanges de test.</p>
+      <figure class="detail-fig">
+        <a href="assets/projets/malware-analysis-dynamic-sim.png" target="_blank" rel="noopener"><img src="assets/projets/malware-analysis-dynamic-sim.png" alt="Simulation — Process Monitor et Sysmon — démarrage du processus et écriture d’un fichier local." width="1672" height="941" loading="lazy" decoding="async"></a>
+        <figcaption>Simulation — Process Monitor et Sysmon — démarrage du processus et écriture d’un fichier local.</figcaption>
+      </figure>
+      <figure class="detail-fig">
+        <a href="assets/projets/malware-analysis-network-sim.png" target="_blank" rel="noopener"><img src="assets/projets/malware-analysis-network-sim.png" alt="Simulation — Wireshark et INetSim — lecture d’échanges DNS et HTTP de test." width="1672" height="941" loading="lazy" decoding="async"></a>
+        <figcaption>Simulation — Wireshark et INetSim — lecture d’échanges DNS et HTTP de test.</figcaption>
+      </figure>
+    </div>
+    <div class="detail-row">
+      <h4>Rétro-ingénierie et validation</h4>
+      <p>Dans Ghidra, partir des références croisées (XREF) d’une chaîne ou d’un import, remonter aux fonctions appelantes et examiner le graphe de contrôle pour formuler une hypothèse. Dans x64dbg, poser un point d’arrêt sur un appel pertinent et vérifier les arguments, les registres et la pile d’appels. Dans ce scénario, le nom demo-note.txt sert de point de départ. Comparer le chemin passé à l’appel d’ouverture, le retour de cet appel et la branche qui mène à l’écriture. Recouper ensuite cette séquence avec les traces de fichiers et de processus, en s’appuyant sur le PID et l’ordre des événements.</p>
+      <figure class="detail-fig">
+        <a href="assets/projets/malware-analysis-reverse-sim.png" target="_blank" rel="noopener"><img src="assets/projets/malware-analysis-reverse-sim.png" alt="Simulation — Ghidra et x64dbg — fonctions, graphe de contrôle et examen de l’exécution." width="1672" height="941" loading="lazy" decoding="async"></a>
+        <figcaption>Simulation — Ghidra et x64dbg — fonctions, graphe de contrôle et examen de l’exécution.</figcaption>
+      </figure>
+    </div>
+    <div class="detail-row">
+      <h4>Détection et restitution</h4>
+      <p>Le rapport prévu relie les artefacts aux observations, qualifie les indicateurs et met en contexte les comportements pertinents avec MITRE ATT&amp;CK. Les règles YARA et Sigma sont à évaluer sur le scénario et sur des cas témoins. Python peut automatiser l’inventaire des artefacts et la consolidation des résultats.</p>
+    </div>
+  </div></details></div></div></article>
 
 <article class="card panel card--cloud" data-cat="cloud" aria-labelledby="p-secure-infrastructure">
 <figure class="card-media"><img src="assets/projets/DevSecOps.png" alt="Illustration du projet d’automatisation et de sécurité DevSecOps." loading="lazy" decoding="async"><figcaption>Illustration du projet d’automatisation et de sécurité DevSecOps.</figcaption></figure>
