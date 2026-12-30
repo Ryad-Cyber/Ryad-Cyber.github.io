@@ -215,6 +215,26 @@
     window.addEventListener("hashchange", revealLinkedProject);
   }
 
+  /* --- 1 bis. Arrivee du projet phare --------------------- */
+  // Fondu et montee joues une fois, a la premiere apparition a l'ecran.
+  // Le CSS n'est qu'une animation : sans script, la carte reste visible.
+  var reveals = toArray(document.querySelectorAll("[data-reveal]"));
+  if (reveals.length && !reduced && "IntersectionObserver" in window) {
+    var revealObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-revealed");
+          revealObserver.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -12% 0px", threshold: 0.12 }
+    );
+    reveals.forEach(function (element) {
+      revealObserver.observe(element);
+    });
+  }
+
   /* --- 2. Section courante dans le menu ------------------- */
   var nav = document.querySelector(".site-nav");
   var links = toArray(nav && nav.querySelectorAll("a[href^='#']"));
