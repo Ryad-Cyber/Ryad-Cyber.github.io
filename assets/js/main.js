@@ -112,7 +112,11 @@
     // une carte isolee. Sur 3 colonnes (grille de 6 pistes), le reste
     // passe en cartes larges (ex. 7 = 3 + 2 + 2) ; sur 2 colonnes, une
     // carte impaire occupe toute la rangee en disposition horizontale.
-    var balance = function (visible) {
+    // Le projet phare occupe deja toute la largeur : il sort du calcul.
+    var balance = function (all) {
+      var visible = all.filter(function (c) {
+        return !c.classList.contains("card--hero");
+      });
       var n = visible.length;
       var wide = n % 3 === 1 && n >= 4 ? 4 : n % 3 === 2 ? 2 : 0;
       cards.forEach(function (c) {
