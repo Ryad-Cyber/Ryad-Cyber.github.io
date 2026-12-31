@@ -7,7 +7,7 @@
 - Concevoir un design original et professionnel, sans apparence de template IA.
 - Conserver les typographies du nom : Source Sans 3 dans la bannière, Barlow Condensed sur l’accueil.
 - Marque sans cadre RB, photo rectangulaire respectant son cadrage d’origine.
-- Projets en grille compacte régulière (2–3 colonnes sur ordinateur) ; catégories lisibles. Une seule carte vedette (`card--hero`, pleine largeur) : le PFA « Benchmark DevSecOps », demandé comme projet phare le 30/12/2026 ; tous les autres projets restent dans la grille. Seule exception à l’accent cobalt : cette carte porte un `--tone` orange repris de son illustration (#EC3403), avec halo, bandeau de statut et animation d’arrivée.
+- Projets en grille compacte régulière (2–3 colonnes sur ordinateur), sans carte vedette ; catégories lisibles. Le PFA « Benchmark DevSecOps » (DAST/SAST/SCA/IAST) est une carte standard, volontairement sobre dans sa description (réalisé en trinôme, outils cités en exemples seulement, sans chiffres ni statut « en cours ») : décision du 31/12/2026 après un essai de traitement « projet phare » jugé trop imposant et trop détaillé.
 - Bloc Programmation synthétique ; ne pas réintroduire le paragraphe générique « Mon approche ».
 - Décrire les compétences de façon générale et exacte ; garder les détails chiffrés dans les expériences et études de cas.
 - Contact direct et mini-formulaire mailto honnête : brouillon dans la messagerie, aucun envoi depuis le site.

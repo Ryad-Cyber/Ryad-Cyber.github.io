@@ -112,11 +112,7 @@
     // une carte isolee. Sur 3 colonnes (grille de 6 pistes), le reste
     // passe en cartes larges (ex. 7 = 3 + 2 + 2) ; sur 2 colonnes, une
     // carte impaire occupe toute la rangee en disposition horizontale.
-    // Le projet phare occupe deja toute la largeur : il sort du calcul.
-    var balance = function (all) {
-      var visible = all.filter(function (c) {
-        return !c.classList.contains("card--hero");
-      });
+    var balance = function (visible) {
       var n = visible.length;
       var wide = n % 3 === 1 && n >= 4 ? 4 : n % 3 === 2 ? 2 : 0;
       cards.forEach(function (c) {
@@ -213,26 +209,6 @@
     };
     revealLinkedProject();
     window.addEventListener("hashchange", revealLinkedProject);
-  }
-
-  /* --- 1 bis. Arrivee du projet phare --------------------- */
-  // Fondu et montee joues une fois, a la premiere apparition a l'ecran.
-  // Le CSS n'est qu'une animation : sans script, la carte reste visible.
-  var reveals = toArray(document.querySelectorAll("[data-reveal]"));
-  if (reveals.length && !reduced && "IntersectionObserver" in window) {
-    var revealObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-revealed");
-          revealObserver.unobserve(entry.target);
-        });
-      },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.12 }
-    );
-    reveals.forEach(function (element) {
-      revealObserver.observe(element);
-    });
   }
 
   /* --- 2. Section courante dans le menu ------------------- */
